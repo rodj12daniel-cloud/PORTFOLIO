@@ -3,28 +3,16 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 import './mobile-overrides.css'
 import profileImage from './images/7389f101-5846-4074-950e-fc58a0f107ee.jpg'
-import ledgerlyImage from './images/ledgerly.jpg'
 import footballImage from './images/football90.jpg'
-import endlessImage from './images/endless.jpg'
 import tokyoImage from './images/welcome to tokyo.jpg'
 import mfImage from './images/mf.jpg'
+import dashboardImage from './images/business-dashboard.png'
 
 const projects = [
   {
     number: '01',
-    name: 'Tokyo, Beyond the City',
-    type: 'Travel / Landing page',
-    description: 'A warm, lifestyle-driven travel experience that highlights Tokyo neighborhoods, culture, and memorable city discoveries beyond the usual tourist route.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-    link: 'https://welcometotokyo.vercel.app/',
-    accent: 'sky',
-    image: tokyoImage,
-    short: 'TOKYO',
-  },
-  {
-    number: '02',
     name: 'MF Customs Brokerage',
-    type: 'Trade / Website',
+    type: 'Freelance / Trade website',
     description: 'A clearer, more professional customs brokerage website built to make trade services easier to understand, trust, and access.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'Vercel'],
     link: 'https://mf-customs-brokerage.vercel.app/index.html',
@@ -33,17 +21,17 @@ const projects = [
     short: 'MF',
   },
   {
-    number: '03',
-    name: 'Ledgerly',
-    type: 'Finance / Web app',
-    description: 'A modern personal finance and expense tracking web application for wallets, expenses, multiple currencies, analytics, and net worth.',
-    technologies: ['React', 'JavaScript', 'CSS', 'MongoDB'],
-    link: 'https://client-sigma-liard.vercel.app/',
-    accent: 'lime',
-    image: ledgerlyImage,
+    number: '02',
+    name: '701 Consumer Goods Trading',
+    type: 'Freelance / Admin dashboard',
+    description: 'A clean, responsive management system for tracking sales, orders, inventory, revenue, and monthly performance in one organized view.',
+    technologies: ['React', 'JavaScript', 'HTML', 'CSS', 'UI/UX Design'],
+    accent: 'sky',
+    image: dashboardImage,
+    link: 'https://managementsystem-dusky.vercel.app/',
   },
   {
-    number: '04',
+    number: '03',
     name: 'Football 90',
     type: 'Commerce / Web store',
     description: 'A football jersey e-commerce experience with club and national team collections, product browsing, and shopping cart functionality.',
@@ -53,14 +41,15 @@ const projects = [
     image: footballImage,
   },
   {
-    number: '05',
-    name: 'Endless Grind',
-    type: 'Capstone / Management system',
-    description: 'A fitness management web application for memberships, training goals, and appointment scheduling through one centralized platform.',
-    technologies: ['C#', 'ASP.NET Core', 'MySQL'],
-    link: 'https://endlessgrind.vercel.app/',
+    number: '04',
+    name: 'Tokyo, Beyond the City',
+    type: 'Travel / Landing page',
+    description: 'A warm, lifestyle-driven travel experience that highlights Tokyo neighborhoods, culture, and memorable city discoveries beyond the usual tourist route.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    link: 'https://welcometotokyo.vercel.app/',
     accent: 'sky',
-    image: endlessImage,
+    image: tokyoImage,
+    short: 'TOKYO',
   },
 ]
 
@@ -152,7 +141,7 @@ function App() {
           <div className="tool-strip reveal"><div className="strip-label"><small>Daily drivers</small><strong>Tools I work with</strong></div><div className="tool-items"><div className="tool-items-track">{[0, 1].map(copy => skills.map(skill => <span key={`${copy}-${skill}`}><TechLogo skill={skill} />{skill}</span>))}</div></div></div>
           <div className="mobile-explore-heading"><strong>Explore</strong><a href="#work">Swipe <Arrow /></a></div>
           <div className="dashboard-grid">
-            <a className="dash-card projects-card reveal" href="#work"><div className="card-heading"><span className="card-icon"><NavIcon name="projects" /></span><div><h2>Projects</h2><p>Selected work built to solve real problems.</p></div></div><div className="project-preview"><div className="browser-chrome"><i /><i /><i /><span>client-sigma-liard.vercel.app</span></div><img src={ledgerlyImage} alt="Ledgerly finance dashboard" /></div><span className="card-link">Explore work <Arrow /></span></a>
+            <a className="dash-card projects-card reveal" href="#work"><div className="card-heading"><span className="card-icon"><NavIcon name="projects" /></span><div><h2>Projects</h2><p>Selected work built to solve real problems.</p></div></div><div className="project-preview"><div className="browser-chrome"><i /><i /><i /><span>mf-customs-brokerage.vercel.app</span></div><img src={mfImage} alt="MF Customs Brokerage website" /></div><span className="card-link">Explore work <Arrow /></span></a>
             <a className="dash-card about-card reveal" href="#about"><div className="card-heading"><span className="card-icon"><NavIcon name="about" /></span><div><h2>About</h2><p>Who I am and how I work.</p></div></div><div className="about-mark"><span>R</span><i /></div><span className="card-link">Get to know me <Arrow /></span></a>
             <a className="dash-card skills-card reveal" href="#skills"><div className="card-heading"><span className="card-icon"><NavIcon name="skills" /></span><div><h2>Skills</h2><p>Technologies I use to build.</p></div></div><div className="mini-tags">{skills.slice(0, 5).map(skill => <span key={skill}>{skill}<b>•</b></span>)}</div><span className="card-link">View toolkit <Arrow /></span></a>
             <a className="dash-card education-card reveal" href="#resume"><div className="card-heading"><span className="card-icon"><NavIcon name="education" /></span><div><h2>Education</h2><p>Information Technology</p></div></div><div className="education-line"><strong>DLSUD</strong><span>Web Development<br />Specialization</span></div><span className="card-link">My background <Arrow /></span></a>
@@ -187,10 +176,14 @@ function App() {
                 </div>
                 <div className="project-info">
                   <div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div>
-                  <h3>{project.name}{project.name === 'Endless Grind' && <sup>®</sup>}</h3>
+                  <h3>{project.name}</h3>
                   <p>{project.description}</p>
                   <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-                  <a className="project-link" href={project.link} target="_blank" rel="noreferrer">View live site <Arrow external /></a>
+                  {project.link ? (
+                    <a className="project-link" href={project.link} target="_blank" rel="noreferrer">View live site <Arrow external /></a>
+                  ) : (
+                    <span className="project-link">Project showcase <Arrow /></span>
+                  )}
                 </div>
               </article>
             ))}

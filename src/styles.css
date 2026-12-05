@@ -39,7 +39,7 @@ html:root:not([data-theme='dark']) .contact-email { color:var(--ink); border-col
 body .work .section-label span,body .work-heading h2 span { color:var(--ink); }
 html:root[data-theme='dark'] .about-card { background:var(--paper); }
 .project-visual { isolation:isolate; aspect-ratio:2 / 1; background:var(--paper); }
-.browser-frame { position:relative; inset:auto; z-index:0; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:none; padding-top:0; }
+.browser-frame { width:100%; height:100%; position:relative; inset:auto; z-index:0; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:none; padding-top:0; }
 .browser-chrome { height:26px; padding:0 10px; display:flex; align-items:center; gap:4px; background:var(--paper); border-bottom:1px solid var(--line); color:var(--muted); font:8px var(--mono); white-space:nowrap; overflow:hidden; border-radius:18px 18px 0 0; }
 .browser-chrome i { width:5px; height:5px; flex:0 0 5px; border-radius:50%; background:var(--ink); }.browser-chrome i:nth-child(2) { background:var(--ink); }.browser-chrome i:nth-child(3) { background:var(--ink); }.browser-chrome span { overflow:hidden; text-overflow:ellipsis; margin-left:5px; }
 .project-image { display:block; width:100%; height:calc(100% - 26px); object-fit:cover; object-position:center; transition:transform .6s ease,filter .6s ease; border-radius:0 0 18px 18px; }
