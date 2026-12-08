@@ -6,6 +6,39 @@
   display: none;
 }
 
+main {
+  margin-left: 0;
+}
+
+.hero-section-44 h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+.sidebar .profile-orbit img,
+.mobile-profile img {
+  object-position: center 38%;
+}
+
+.sidebar .profile-orbit {
+  border: 0;
+}
+
+.sidebar .profile-orbit:after {
+  display: none;
+}
+
+.sidebar .profile-orbit img,
+.mobile-profile img {
+  transform: scale(1.18);
+}
+
+.mobile-profile img {
+  border: 0;
+}
+
 @media (max-width: 700px) {
   .sidebar {
     height: 76px;

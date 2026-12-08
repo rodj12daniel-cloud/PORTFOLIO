@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #ffffff;
+  --color-border: var(--line);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--ink-soft);
+  --color-ring: var(--accent);
+}

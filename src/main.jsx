@@ -1,8 +1,10 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { CodeXml, FolderKanban, GraduationCap, House, Mail, UserRound } from 'lucide-react'
+import HeroSection44 from './HeroSection44'
+import './tailwind.css'
 import './styles.css'
 import './mobile-overrides.css'
-import profileImage from './images/7389f101-5846-4074-950e-fc58a0f107ee.jpg'
 import footballImage from './images/football90.jpg'
 import tokyoImage from './images/welcome to tokyo.jpg'
 import mfImage from './images/mf.jpg'
@@ -67,28 +69,16 @@ function BrandIcon({ name }) {
 }
 
 function NavIcon({ name }) {
-  const paths = {
-    home: 'M3 10.8 12 3l9 7.8v9.7a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5v-9.7Z',
-    projects: 'M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11Z',
-    skills: 'M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Zm0 4L7.5 9.5 12 12l4.5-2.5L12 7Zm-4.5 6v2L12 17.5l4.5-2.5v-2L12 15.5 7.5 13Z',
-    about: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM10.8 11h2.4v6h-2.4v-6Z',
-    contact: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 4.8 8-4.8V7l-8 4.8L4 7Z',
-    education: 'M4 5h16v14H4V5Zm3 3h10M7 12h10M7 15h6',
+  const icons = {
+    home: House,
+    projects: FolderKanban,
+    skills: CodeXml,
+    about: UserRound,
+    contact: Mail,
+    education: GraduationCap,
   }
-  return <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>
-}
-
-function TechLogo({ skill }) {
-  const logos = {
-    React: ['react', '61DAFB'],
-    JavaScript: ['javascript', 'F7DF1E'],
-    'HTML & CSS': ['html5', 'E34F26'],
-    MongoDB: ['mongodb', '47A248'],
-    MySQL: ['mysql', '4479A1'],
-    'UI/UX Design': ['figma', 'F24E1E'],
-  }
-  const [slug, color] = logos[skill]
-  return <img className="tech-logo" src={`https://cdn.simpleicons.org/${slug}/${color}`} alt={`${skill} logo`} />
+  const Icon = icons[name]
+  return <Icon className="nav-icon" aria-hidden="true" />
 }
 
 function App() {
@@ -118,45 +108,17 @@ function App() {
 
   return (
     <div className="site-shell">
-      <aside className="sidebar">
-        <div className="profile-orbit"><img src={profileImage} alt="Rodj Rogacion" /></div>
-        <div className="profile-name">Rodj Rogacion <span className="verified">✓</span></div>
-        <div className="profile-handle">@rodj.rogacion · portfolio</div>
-        <div className="social-row"><a href="https://www.facebook.com/rodj.rogacion.2025" target="_blank" rel="noreferrer" aria-label="Facebook"><BrandIcon name="facebook" /></a><a href="https://github.com/rodj12daniel-cloud" target="_blank" rel="noreferrer" aria-label="GitHub"><BrandIcon name="github" /></a><a href="mailto:rodj12daniel@gmail.com" aria-label="Email">@</a></div>
-        <div className="sidebar-rule" />
-        <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">
-          <span /> <span />
-        </button>
-        <nav className={`nav ${menuOpen ? 'open' : ''}`}>
-          {[['home', 'Home', 'home'], ['work', 'Projects', 'projects'], ['skills', 'Skills', 'skills'], ['about', 'About', 'about'], ['contact', 'Contact', 'contact']].map(([id, label, icon]) => (
-            <a key={id} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu}><b><NavIcon name={icon} /></b>{label}</a>
-          ))}
-        </nav>
-        <div className="sidebar-bottom"><span className="status-dot" /> Open to opportunities</div>
-      </aside>
-
       <main>
-        <section className="dashboard-home" id="home">
-          <div className="dashboard-top reveal"><div><p className="eyebrow"><span className="status-dot" /> Aspiring web developer · UI/UX designer</p><h1>Build it with<br /><em>intention.</em></h1><p className="hero-intro">I build modern, responsive and user-focused websites using clean code and thoughtful design.</p></div><div className="dashboard-actions"><a className="button button-primary" href="#contact">Get in touch <Arrow /></a></div></div>
-          <div className="tool-strip reveal"><div className="strip-label"><small>Daily drivers</small><strong>Tools I work with</strong></div><div className="tool-items"><div className="tool-items-track">{[0, 1].map(copy => skills.map(skill => <span key={`${copy}-${skill}`}><TechLogo skill={skill} />{skill}</span>))}</div></div></div>
-          <div className="mobile-explore-heading"><strong>Explore</strong><a href="#work">Swipe <Arrow /></a></div>
-          <div className="dashboard-grid">
-            <a className="dash-card projects-card reveal" href="#work"><div className="card-heading"><span className="card-icon"><NavIcon name="projects" /></span><div><h2>Projects</h2><p>Selected work built to solve real problems.</p></div></div><div className="project-preview"><div className="browser-chrome"><i /><i /><i /><span>mf-customs-brokerage.vercel.app</span></div><img src={mfImage} alt="MF Customs Brokerage website" /></div><span className="card-link">Explore work <Arrow /></span></a>
-            <a className="dash-card about-card reveal" href="#about"><div className="card-heading"><span className="card-icon"><NavIcon name="about" /></span><div><h2>About</h2><p>Who I am and how I work.</p></div></div><div className="about-mark"><span>R</span><i /></div><span className="card-link">Get to know me <Arrow /></span></a>
-            <a className="dash-card skills-card reveal" href="#skills"><div className="card-heading"><span className="card-icon"><NavIcon name="skills" /></span><div><h2>Skills</h2><p>Technologies I use to build.</p></div></div><div className="mini-tags">{skills.slice(0, 5).map(skill => <span key={skill}>{skill}<b>•</b></span>)}</div><span className="card-link">View toolkit <Arrow /></span></a>
-            <a className="dash-card education-card reveal" href="#resume"><div className="card-heading"><span className="card-icon"><NavIcon name="education" /></span><div><h2>Education</h2><p>Information Technology</p></div></div><div className="education-line"><strong>DLSUD</strong><span>Web Development<br />Specialization</span></div><span className="card-link">My background <Arrow /></span></a>
-            <a className="dash-card contact-card reveal" href="#contact"><div className="card-heading"><span className="card-icon"><NavIcon name="contact" /></span><div><h2>Let's connect</h2><p>Open to opportunities and collaborations.</p></div></div><div className="contact-card-email">rodj12daniel<br /><em>@gmail.com</em></div><span className="card-link">Start a conversation <Arrow /></span></a>
-          </div>
-        </section>
+        <HeroSection44 />
 
         <section className="about section-pad" id="about">
           <div className="section-label reveal"><span>01</span> About</div>
           <div className="about-layout">
-            <h2 className="section-heading reveal">Thoughtful interfaces,<br /><span>built to be useful.</span></h2>
+            <h2 className="section-heading reveal">Full-stack solutions,<br /><span>built to be useful.</span></h2>
             <div className="about-copy reveal">
-              <p className="large-copy">I am a fresh graduate in Information Technology from De La Salle University–Dasmariñas, specializing in Web Development.</p>
-              <p>My work sits at the intersection of frontend development, backend development, and visual design. I enjoy turning a clear idea into a responsive, considered experience that feels simple to use, supported by reliable functionality behind the interface.</p>
-              <p className="open-to">Currently open to opportunities in <strong>Web Development</strong>, <strong>Frontend Development</strong>, <strong>Backend Development</strong>, and <strong>UI/UX Design</strong>.</p>
+              <p className="large-copy">I am a recent graduate in Information Technology from De La Salle University–Dasmariñas, specializing in Web Development.</p>
+              <p>I work across the full stack, building responsive frontends, application features, and database-backed functionality. I enjoy taking a project from its first interface through the logic and data that make it work.</p>
+              <p className="open-to">Open to opportunities across <strong>Full-Stack Development</strong>, <strong>Frontend Development</strong>, <strong>Backend Development</strong>, and <strong>Web Applications</strong>.</p>
             </div>
           </div>
         </section>
@@ -193,7 +155,7 @@ function App() {
         <section className="skills section-pad" id="skills">
           <div className="section-label reveal"><span>03</span> Capabilities</div>
           <div className="skills-layout">
-            <div className="reveal"><h2 className="section-heading">Tools for turning<br /><span>ideas into interfaces.</span></h2><p className="skills-note">A growing toolkit shaped by hands-on projects and a strong interest in the details of digital products.</p></div>
+            <div className="reveal"><h2 className="section-heading">Tools for building<br /><span>end-to-end products.</span></h2><p className="skills-note">A hands-on toolkit for building across the frontend, backend, and databases.</p></div>
             <div className="skill-cloud reveal">{skills.map((skill, index) => <span key={skill} className={index === 0 || index === 3 ? 'featured-skill' : ''}><b>{String(index + 1).padStart(2, '0')}</b>{skill}</span>)}</div>
           </div>
         </section>
@@ -213,9 +175,14 @@ function App() {
         </section>
       </main>
 
-      <footer><span>© Rodj Rogacion</span><span>Designed & built with intention.</span><span>Web developer / UI/UX designer</span></footer>
+      <footer><span>© Rodj Rogacion</span><span>Designed & built with intention.</span><span>Full-stack developer</span></footer>
     </div>
   )
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
+const root = createRoot(document.getElementById('root'))
+root.render(<StrictMode><App /></StrictMode>)
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => root.unmount())
+}
